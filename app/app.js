@@ -289,13 +289,23 @@ async function endAll(rows, name) {
   toast(problem || `${name} was ended`, problem ? 'bad' : 'ok');
   refresh();
 }
-$('#rows').addEventListener('click', (e) => {
-  const el = e.target.closest('.item');
-  if (!el) return;
-  state.sel = el.dataset.key;
+const keyAt = (e) => e.target.closest('.item')?.dataset.key ?? null;
+function select(key) {
+  if (!key) return;
+  state.sel = key;
   list.refresh();
   detail();
+}
+// Browsers drop the click when the row was redrawn while the button was down, so press and release are compared too.
+let pressed = null;
+$('#rows').addEventListener('pointerdown', (e) => {
+  pressed = e.button === 0 ? keyAt(e) : null;
 });
+$('#rows').addEventListener('pointerup', (e) => {
+  if (pressed && keyAt(e) === pressed) select(pressed);
+  pressed = null;
+});
+$('#rows').addEventListener('click', (e) => select(keyAt(e)));
 $('#rows').addEventListener('keydown', (e) => {
   const d = { ArrowDown: 1, ArrowUp: -1 }[e.key];
   if (!d || !state.list.length) return;
