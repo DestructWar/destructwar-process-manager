@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DestructWar Process Manager</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="ds/ds.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="bar">
+  <h1 class="brand"><i data-icon="process"></i><div>Process Manager <span>DestructWar</span></div></h1>
+  <dl class="sum" id="sum"></dl>
+  <div class="end"><button class="btn" id="pause" aria-pressed="false"><i data-icon="pause"></i>Pause</button></div>
+</header>
+<main>
+  <section class="list">
+    <div class="tools"><div class="seg" id="kind" role="group" aria-label="Show"><button data-value="all">All</button><button data-value="app">Apps</button><button data-value="background">Background</button><button data-value="protected">Protected</button></div><label class="search grow"><span class="sr">Search</span><i data-icon="search"></i><input class="input" id="q" type="search" placeholder="Search by name, company or process ID" autocomplete="off" spellcheck="false"></label></div>
+    <div class="row-p head"><span></span><button data-sort="name">Program</button><button data-sort="cpu" class="r">Processor</button><button data-sort="memory" class="r">Memory</button></div>
+    <div class="rows" id="rows" tabindex="0" aria-label="Programs"></div>
+    <div class="empty" id="none" hidden><h2>Nothing matches</h2><p>Change the search or the filter.</p></div>
+  </section>
+  <aside id="detail"></aside>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
